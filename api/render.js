@@ -3,7 +3,7 @@
    Rewrites: /blog/:slug → /api/render?type=post&slug=:slug
              /work/:slug → /api/render?type=project&slug=:slug
    A crawler receives the full article, a unique title, a canonical and
-   Article/BreadcrumbList JSON-LD. A visitor still gets the live CMS overlay
+   BlogPosting/BreadcrumbList JSON-LD. A visitor still gets the live CMS overlay
    afterwards, so publishing in the admin remains instant.
    If Supabase is unreachable the untouched page shell is served instead, so
    the browser renders the content exactly as it did before this existed.
@@ -32,9 +32,120 @@ const dateLabel = (value) => {
   return date.toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
-const paragraphs = (text) =>
-  String(text || '').split(/\n{2,}/).filter((p) => p.trim())
-    .map((p) => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+const inlineMarkdown = (value) => {
+  const emphasis = (text) =>
+    text
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+
+  let out = esc(value);
+  const tokens = [];
+  const stash = (html) => {
+    tokens.push(html);
+    return `\u0000${tokens.length - 1}\u0000`;
+  };
+
+  /* Code spans and links are stashed before emphasis so URLs and code are
+     never rewritten by the bold/italic patterns. */
+  out = out.replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${code}</code>`));
+  out = out.replace(
+    /\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)(?:\s+&quot;[^&]*&quot;)?\)/g,
+    (match, label, url) => {
+      if (!/^(https?:\/\/|\/|#|mailto:|tel:)/i.test(url)) return label;
+      const external = /^https?:\/\//i.test(url);
+      return stash(
+        `<a href="${url}"${external ? ' rel="noopener noreferrer"' : ''}>${emphasis(label)}</a>`
+      );
+    }
+  );
+
+  out = emphasis(out);
+  return out.replace(/\u0000(\d+)\u0000/g, (_, index) => tokens[Number(index)] || '');
+};
+
+const renderMarkdown = (text) => {
+  const source = String(text || '').replace(/\r\n?/g, '\n').trim();
+  if (!source) return '';
+
+  const html = [];
+  let paragraph = [];
+  let list = null;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    html.push(`<p>${inlineMarkdown(paragraph.join('\n')).replace(/\n/g, '<br>')}</p>`);
+    paragraph = [];
+  };
+  const closeList = () => {
+    if (!list) return;
+    html.push(`</${list}>`);
+    list = null;
+  };
+
+  for (const line of source.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      flushParagraph();
+      closeList();
+      continue;
+    }
+
+    const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    if (heading) {
+      flushParagraph();
+      closeList();
+      const level = Math.min(Math.max(heading[1].length, 2), 6);
+      html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      flushParagraph();
+      closeList();
+      html.push('<hr>');
+      continue;
+    }
+
+    const unordered = trimmed.match(/^[-*+]\s+(.+)$/);
+    if (unordered) {
+      flushParagraph();
+      if (list !== 'ul') {
+        closeList();
+        html.push('<ul>');
+        list = 'ul';
+      }
+      html.push(`<li>${inlineMarkdown(unordered[1])}</li>`);
+      continue;
+    }
+
+    const ordered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+    if (ordered) {
+      flushParagraph();
+      if (list !== 'ol') {
+        closeList();
+        html.push('<ol>');
+        list = 'ol';
+      }
+      html.push(`<li>${inlineMarkdown(ordered[1])}</li>`);
+      continue;
+    }
+
+    const quote = trimmed.match(/^>\s?(.*)$/);
+    if (quote) {
+      flushParagraph();
+      closeList();
+      html.push(`<blockquote><p>${inlineMarkdown(quote[1])}</p></blockquote>`);
+      continue;
+    }
+
+    paragraph.push(trimmed);
+  }
+
+  flushParagraph();
+  closeList();
+  return html.join('');
+};
 
 const jsonLd = (data) =>
   '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
@@ -70,13 +181,21 @@ const COMMON_GRAPH = {
       description: 'Software engineer in Kenya focused on modern websites, business landing pages, web applications, redesigns, API integrations and technical support.',
       email: 'mailto:thomashondochacha@gmail.com',
       telephone: '+254705023432',
-      address: { '@type': 'PostalAddress', addressCountry: 'KE' },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Migori',
+        addressRegion: 'Migori County',
+        addressCountry: 'KE',
+      },
       knowsLanguage: ['English', 'Kiswahili'],
       knowsAbout: [
         'Web development', 'Front-end development', 'Web applications',
         'API integration', 'Responsive web design', 'Website redesign',
       ],
-      areaServed: { '@type': 'Country', name: 'Kenya' },
+      areaServed: [
+        { '@type': 'City', name: 'Migori' },
+        { '@type': 'Country', name: 'Kenya' },
+      ],
       sameAs: ['https://github.com/Pefrika-dev'],
     },
     {
@@ -94,10 +213,23 @@ const COMMON_GRAPH = {
       '@id': `${SITE}/#professional-service`,
       name: 'Thomas Hondo Chacha — Software Engineering',
       url: `${SITE}/services.html`,
-      description: 'Website design, web applications, redesigns, integrations and technical support for businesses in Kenya.',
+      description: 'Software engineering and website development services for businesses in Migori and across Kenya. Websites start from KSh 25,000.',
       provider: { '@id': `${SITE}/#person` },
-      areaServed: { '@type': 'Country', name: 'Kenya' },
-      priceRange: 'KES',
+      email: 'mailto:thomashondochacha@gmail.com',
+      telephone: '+254705023432',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Migori',
+        addressRegion: 'Migori County',
+        addressCountry: 'KE',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Migori' },
+        { '@type': 'Country', name: 'Kenya' },
+      ],
+      priceRange: 'KSh 25,000+',
+      currenciesAccepted: 'KES',
+      paymentAccepted: 'M-Pesa, bank transfer, cash',
       sameAs: ['https://github.com/Pefrika-dev'],
     },
   ],
@@ -113,7 +245,12 @@ function head(html, meta) {
   out = out.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(meta.canonical)}" id="canonical-url">`);
   out = out.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(meta.title)}">`);
   out = out.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(meta.description)}">`);
-  if (meta.noindex) out = out.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+  /* The base templates ship as noindex. Only a valid published row reaches
+     this function, so index it explicitly; invalid rows never get here. */
+  out = out.replace(
+    /<meta name="robots" content="[^"]*">/,
+    `<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow'}">`
+  );
 
   const extra = [
     `<meta property="og:url" content="${esc(meta.canonical)}">`,
@@ -174,7 +311,7 @@ function renderPost(post) {
     `<h1 class="post-title">${esc(post.title)}</h1>` +
     (post.excerpt ? `<p class="post-lede">${esc(post.excerpt)}</p>` : '') +
     cover +
-    `<div class="post-content">${paragraphs(post.content)}</div>` +
+    `<div class="post-content">${renderMarkdown(post.content)}</div>` +
     (tags.length ? `<div class="post-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '') +
     CTA + moreArticles(post.slug) +
     `<div class="post-back"><a class="text-link" href="/blog.html">Back to all articles${ARROW}</a></div>`;
@@ -189,7 +326,7 @@ function renderPost(post) {
     modified: post.updated_at,
     structured: {
       '@context': 'https://schema.org',
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       headline: post.title,
       description,
       image,
@@ -197,8 +334,16 @@ function renderPost(post) {
       dateModified: post.updated_at || post.published_at,
       inLanguage: 'en-KE',
       keywords: tags.join(', '),
-      author: { '@id': `${SITE}/#person` },
-      publisher: { '@id': `${SITE}/#person` },
+      author: {
+        '@type': 'Person',
+        '@id': `${SITE}/#person`,
+        name: 'Thomas Hondo Chacha',
+      },
+      publisher: {
+        '@type': 'Person',
+        '@id': `${SITE}/#person`,
+        name: 'Thomas Hondo Chacha',
+      },
       isPartOf: { '@id': `${SITE}/#website` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     },
@@ -232,7 +377,7 @@ function renderProject(project) {
     (project.summary ? `<p class="project-detail__summary">${esc(project.summary)}</p>` : '') +
     `<div class="project-detail__actions">${actions}</div>` +
     cover +
-    `<div class="project-detail__body">${paragraphs(project.description)}</div>` +
+    `<div class="project-detail__body">${renderMarkdown(project.description)}</div>` +
     (tech.length ? `<div class="project-detail__tech">${tech.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '') +
     CTA +
     `<div class="project-detail__back"><a class="text-link" href="/projects.html">Back to all projects${ARROW}</a></div>`;
@@ -309,6 +454,9 @@ module.exports = async (req, res) => {
        still points at the clean URL so a transient outage cannot create a
        duplicate-content signal. */
     const clean = `${SITE}/${type === 'post' ? 'blog' : 'work'}/${encodeURIComponent(slug)}`;
+    /* The shell is empty until the CMS bridge fills it in. Keep the outage
+       copy out of the index instead of exposing a "Loading…" page. */
+    res.setHeader('X-Robots-Tag', 'noindex, follow');
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     res.status(200).send(withCanonical(absolutise(base), clean));
   }

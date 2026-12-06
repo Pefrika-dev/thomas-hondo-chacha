@@ -1,6 +1,19 @@
+# Public site pages are crawlable.
 User-agent: *
 Allow: /
+
+# Private application, tooling and source-data routes.
 Disallow: /admin.html
+Disallow: /outreach-sender.html
+Disallow: /outreach/
+Disallow: /supabase/
+Disallow: /scripts/
+Disallow: /content/
 Disallow: /api/
+
+# Raw CMS templates (/post.html and /project.html) are intentionally left
+# crawlable so search engines can read their noindex directive. api/render.js
+# serves the indexable, server-rendered versions at /blog/<slug> and /work/<slug>.
+# Do not Disallow those templates here: a blocked URL cannot be de-indexed reliably.
 
 Sitemap: https://www.thomashondochacha.co.ke/sitemap.xml

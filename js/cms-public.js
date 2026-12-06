@@ -77,6 +77,128 @@
       .filter(Boolean);
   }
 
+  function inlineMarkdown(value) {
+    function emphasis(text) {
+      return text
+        .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/__([^_\n]+)__/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+    }
+
+    var out = esc(value);
+    var tokens = [];
+    function stash(html) {
+      tokens.push(html);
+      return "\u0000" + (tokens.length - 1) + "\u0000";
+    }
+
+    // Code spans and links are stashed before emphasis so URLs and code are
+    // never rewritten by the bold/italic patterns.
+    out = out.replace(/`([^`\n]+)`/g, function (_, code) {
+      return stash("<code>" + code + "</code>");
+    });
+    out = out.replace(
+      /\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)(?:\s+&quot;[^&]*&quot;)?\)/g,
+      function (_, label, url) {
+        if (!/^(https?:\/\/|\/|#|mailto:|tel:)/i.test(url)) return label;
+        var external = /^https?:\/\//i.test(url);
+        return stash(
+          '<a href="' + url + '"' + (external ? ' rel="noopener noreferrer"' : "") + ">" +
+          emphasis(label) + "</a>"
+        );
+      }
+    );
+
+    out = emphasis(out);
+    return out.replace(/\u0000(\d+)\u0000/g, function (_, index) {
+      return tokens[Number(index)] || "";
+    });
+  }
+
+  function renderMarkdown(text) {
+    var source = String(text || "").replace(/\r\n?/g, "\n").trim();
+    if (!source) return "";
+
+    var html = [];
+    var paragraph = [];
+    var list = null;
+
+    function flushParagraph() {
+      if (!paragraph.length) return;
+      html.push("<p>" + inlineMarkdown(paragraph.join("\n")).replace(/\n/g, "<br>") + "</p>");
+      paragraph = [];
+    }
+
+    function closeList() {
+      if (!list) return;
+      html.push("</" + list + ">");
+      list = null;
+    }
+
+    source.split("\n").forEach(function (line) {
+      var trimmed = line.trim();
+      if (!trimmed) {
+        flushParagraph();
+        closeList();
+        return;
+      }
+
+      var heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
+      if (heading) {
+        flushParagraph();
+        closeList();
+        var level = Math.min(Math.max(heading[1].length, 2), 6);
+        html.push("<h" + level + ">" + inlineMarkdown(heading[2]) + "</h" + level + ">");
+        return;
+      }
+
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+        flushParagraph();
+        closeList();
+        html.push("<hr>");
+        return;
+      }
+
+      var unordered = trimmed.match(/^[-*+]\s+(.+)$/);
+      if (unordered) {
+        flushParagraph();
+        if (list !== "ul") {
+          closeList();
+          html.push("<ul>");
+          list = "ul";
+        }
+        html.push("<li>" + inlineMarkdown(unordered[1]) + "</li>");
+        return;
+      }
+
+      var ordered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+      if (ordered) {
+        flushParagraph();
+        if (list !== "ol") {
+          closeList();
+          html.push("<ol>");
+          list = "ol";
+        }
+        html.push("<li>" + inlineMarkdown(ordered[1]) + "</li>");
+        return;
+      }
+
+      var quote = trimmed.match(/^>\s?(.*)$/);
+      if (quote) {
+        flushParagraph();
+        closeList();
+        html.push("<blockquote><p>" + inlineMarkdown(quote[1]) + "</p></blockquote>");
+        return;
+      }
+
+      paragraph.push(trimmed);
+    });
+
+    flushParagraph();
+    closeList();
+    return html.join("");
+  }
+
   /* Keep the browser-rendered cards as light as the server-rendered ones. */
   function imageUrl(value, width) {
     var target = Number(width) || 640;
@@ -291,6 +413,7 @@
 
     if (!slug) {
       if (!serverRendered) {
+        setMeta("robots", "noindex, follow");
         container.innerHTML = '<p class="cms-empty">' + esc(translate("blogPage.notFound")) + "</p>";
       }
       return;
@@ -306,6 +429,7 @@
       .then(function (rows) {
         if (!rows || !rows.length) {
           if (!serverRendered) {
+            setMeta("robots", "noindex, follow");
             container.innerHTML = '<p class="cms-empty">' + esc(translate("blogPage.notFound")) + "</p>";
           }
           return;
@@ -314,6 +438,7 @@
       })
       .catch(function () {
         if (!serverRendered) {
+          setMeta("robots", "noindex, follow");
           container.innerHTML = '<p class="cms-empty">' + esc(translate("blogPage.notFound")) + "</p>";
         }
       });
@@ -329,16 +454,14 @@
     var tags = splitList(post.tags).map(function (tag) {
       return "<span>" + esc(tag) + "</span>";
     }).join("");
-    // marked.parse() emits raw, unsanitized HTML from CMS content; without a
-    // sanitizer available, always build the escaped paragraph markup below so
-    // the post content cannot inject markup into the page.
-    var html = (content || "").split(/\n{2,}/).map(function (paragraph) {
-      return "<p>" + esc(paragraph).replace(/\n/g, "<br>") + "</p>";
-    }).join("");
+    // The CMS editor advertises Markdown. Escape first, then render a small
+    // safe subset of Markdown; raw HTML in CMS content is never trusted.
+    var html = renderMarkdown(content);
 
     var pageTitle = lang() === "sw" ? title : (post.seo_title || title);
     var pageDescription = lang() === "sw" ? (excerpt || "") : (post.seo_description || excerpt || "");
     document.title = pageTitle + " — Thomas Hondo Chacha";
+    setMeta("robots", "index, follow");
     setMeta("description", pageDescription);
     setMeta("og:title", pageTitle, "property");
     setMeta("og:description", pageDescription, "property");
@@ -491,6 +614,7 @@
 
     if (!slug) {
       if (!serverRendered) {
+        setMeta("robots", "noindex, follow");
         container.innerHTML = '<p class="cms-empty">' + esc(translate("projectPage.notFound")) + "</p>";
       }
       return;
@@ -511,6 +635,7 @@
       .then(function (rows) {
         if (!rows || !rows.length) {
           if (!serverRendered) {
+            setMeta("robots", "noindex, follow");
             container.innerHTML = '<p class="cms-empty">' + esc(translate("projectPage.notFound")) + "</p>";
           }
           return;
@@ -520,6 +645,7 @@
       })
       .catch(function () {
         if (!serverRendered) {
+          setMeta("robots", "noindex, follow");
           container.innerHTML = '<p class="cms-empty">' + esc(translate("projectPage.notFound")) + "</p>";
         }
       });
@@ -544,14 +670,12 @@
     if (project.source_url) {
       actions += '<a class="btn btn--ghost" href="' + esc(project.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(translate("projectPage.source")) + "</a>";
     }
-    // marked.parse() emits raw, unsanitized HTML from CMS content; without a
-    // sanitizer available, always build the escaped paragraph markup below so
-    // the project description cannot inject markup into the page.
-    var html = (description || "").split(/\n{2,}/).map(function (paragraph) {
-      return "<p>" + esc(paragraph).replace(/\n/g, "<br>") + "</p>";
-    }).join("");
+    // The CMS editor advertises Markdown. Escape first, then render a small
+    // safe subset of Markdown; raw HTML in CMS content is never trusted.
+    var html = renderMarkdown(description);
 
     document.title = title + " — Thomas Hondo Chacha";
+    setMeta("robots", "index, follow");
     setMeta("description", summary || "");
     setMeta("og:title", title, "property");
     setMeta("og:description", summary || "", "property");
