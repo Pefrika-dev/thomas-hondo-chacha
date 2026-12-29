@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>!function(){"use strict";var t="thc-theme",e=document.documentElement,n=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null,a=[],c=!1;function i(){try{var e=window.localStorage.getItem(t);return"light"===e||"dark"===e?e:null}catch(t){return null}}e.classList.add("js");var r=i()||(n&&n.matches?"dark":"light");function o(t){var e=document.getElementById("meta-theme-color");e&&e.setAttribute("content","dark"===t?"#0b1015":"#f4f1e9")}function d(){a.forEach(function(t){var e=t.getAttribute("data-theme-value");t.setAttribute("aria-pressed",e===r?"true":"false"),t.classList.toggle("is-active",e===r)})}function u(n,a){if(r="dark"===n?"dark":"light",e.setAttribute("data-theme",r),e.style.colorScheme=r,o(r),a)try{window.localStorage.setItem(t,r)}catch(t){}d(),c&&document.dispatchEvent(new CustomEvent("thc:themechange",{detail:{theme:r,persisted:Boolean(a)}}))}function l(t,e){u(t,!1!==e)}function s(){(a=Array.prototype.slice.call(document.querySelectorAll("[data-theme-value]"))).forEach(function(t){"true"!==t.dataset.themeBound&&(t.dataset.themeBound="true",t.addEventListener("click",function(){l(t.getAttribute("data-theme-value"),!0)}))}),d()}function h(t){i()||u(t.matches?"dark":"light",!1)}u(r,!1),window.Theme={init:function(){c=!0,s(),o(r),n&&("function"==typeof n.addEventListener?n.addEventListener("change",h):"function"==typeof n.addListener&&n.addListener(h))},get:function(){return r},set:l,toggle:function(){l("dark"===r?"light":"dark",!0)},bind:s,sync:d}}();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261120">
+  <link rel="stylesheet" href="css/style.css?v=20261229c">
   <link rel="preload" as="style" href="css/components.css?v=20261120" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/components.css?v=20261120"></noscript>
-  <link rel="preload" as="style" href="css/responsive.css?v=20261120" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/responsive.css?v=20261120"></noscript>
+  <link rel="preload" as="style" href="css/responsive.css?v=20261229c" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/responsive.css?v=20261229c"></noscript>
   <link rel="preload" as="style" href="css/article.css?v=20261120" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/article.css?v=20261120"></noscript>
   <link rel="preload" as="style" href="css/ai-chat.css?v=20261121b" onload="this.onload=null;this.rel='stylesheet'">
@@ -38,6 +38,19 @@
 </head>
 <body id="top" data-page="blog">
   <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
+
+  <div class="top-contact-bar" role="complementary" aria-label="Direct contact">
+    <div class="container top-contact-bar__inner">
+      <a class="top-contact-bar__link" href="tel:0705023432">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span>0705023432</span>
+      </a>
+      <a class="top-contact-bar__link" href="mailto:info@thomashondochacha.co.ke">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        <span>info@thomashondochacha.co.ke</span>
+      </a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container header__inner">

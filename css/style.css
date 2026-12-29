@@ -407,6 +407,48 @@ p {
   color: var(--accent);
 }
 
+/* ---------- Top contact bar ---------- */
+.top-contact-bar {
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 1px solid var(--navy-line);
+}
+
+.top-contact-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  min-height: 38px;
+  padding-block: 0.42rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.top-contact-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--speed);
+}
+
+.top-contact-bar__link .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  opacity: 0.85;
+}
+
+.top-contact-bar__link:hover,
+.top-contact-bar__link:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
