@@ -8,6 +8,8 @@
 
   var SUPABASE_URL = "https://pumbpmgclnxisfkdaanm.supabase.co";
   var SUPABASE_KEY = "sb_publishable_dbDtzuRs1Ll8QZDYskQKSg_8LfoeDhD";
+  var PRIMARY_EMAIL = "info@thomashondochacha.co.ke";
+  var LEGACY_EMAIL = "thomashondochacha@gmail.com";
   var settingsCache = null;
   var projectsCache = null;
   var postsCache = null;
@@ -29,8 +31,9 @@
   function localized(row, key) {
     if (!row) return "";
     var sw = row[key + "_sw"];
-    if (lang() === "sw" && sw) return sw;
-    return row[key] || "";
+    var value = (lang() === "sw" && sw) ? sw : (row[key] || "");
+    // Never let legacy CMS content reintroduce the retired personal Gmail.
+    return String(value).replace(new RegExp(LEGACY_EMAIL, "gi"), PRIMARY_EMAIL);
   }
 
   function api(path) {
@@ -521,6 +524,9 @@
     document.querySelectorAll("[data-cms-setting]").forEach(function (element) {
       var key = element.getAttribute("data-cms-setting");
       var value = localized(settingsCache, key);
+      if (key === "email" && String(value).toLowerCase() === LEGACY_EMAIL) {
+        value = PRIMARY_EMAIL;
+      }
       if (!value) return;
       if (element.tagName === "A") {
         if (key === "email") element.setAttribute("href", "mailto:" + value);
@@ -565,9 +571,16 @@
       }
     }
 
+    // Keep departmental mailto links intact; CMS email only drives the
+    // primary contact channel, and never resurrects the retired Gmail address.
     var email = settingsCache.email;
+    if (!email || String(email).toLowerCase() === LEGACY_EMAIL) {
+      email = PRIMARY_EMAIL;
+    }
     if (email) {
-      document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+      document.querySelectorAll(
+        '.contact-channel[href^="mailto:"], [data-cms-setting="email"][href^="mailto:"]'
+      ).forEach(function (link) {
         link.setAttribute("href", "mailto:" + email);
         setContactText(link, email, EMAIL_PATTERN);
       });

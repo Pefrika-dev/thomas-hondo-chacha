@@ -25,6 +25,10 @@ const esc = (value) =>
 
 const splitList = (value) => String(value || '').split(',').map((s) => s.trim()).filter(Boolean);
 
+const PRIMARY_EMAIL = 'info@thomashondochacha.co.ke';
+const replaceLegacyEmail = (value) =>
+  String(value || '').replace(/thomashondochacha@gmail\.com/gi, PRIMARY_EMAIL);
+
 const dateLabel = (value) => {
   if (!value) return '';
   const date = new Date(value);
@@ -297,9 +301,11 @@ const CTA =
 
 function renderPost(post) {
   const canonical = `${SITE}/blog/${encodeURIComponent(post.slug)}`;
+  const content = replaceLegacyEmail(post.content);
+  const excerpt = replaceLegacyEmail(post.excerpt);
   const title = post.seo_title || post.title || post.slug;
-  const description = post.seo_description || post.excerpt ||
-    String(post.content || '').replace(/\s+/g, ' ').trim().slice(0, 155);
+  const description = replaceLegacyEmail(post.seo_description) || excerpt ||
+    String(content || '').replace(/\s+/g, ' ').trim().slice(0, 155);
   const image = post.cover_url ? new URL(post.cover_url, `${SITE}/`).href : `${SITE}/assets/images/og-cover.png`;
   const tags = splitList(post.tags);
   const cover = post.cover_url
@@ -309,9 +315,9 @@ function renderPost(post) {
   const body =
     `<p class="post-meta">${esc(dateLabel(post.published_at))}</p>` +
     `<h1 class="post-title">${esc(post.title)}</h1>` +
-    (post.excerpt ? `<p class="post-lede">${esc(post.excerpt)}</p>` : '') +
+    (excerpt ? `<p class="post-lede">${esc(excerpt)}</p>` : '') +
     cover +
-    `<div class="post-content">${renderMarkdown(post.content)}</div>` +
+    `<div class="post-content">${renderMarkdown(content)}</div>` +
     (tags.length ? `<div class="post-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '') +
     CTA + moreArticles(post.slug) +
     `<div class="post-back"><a class="text-link" href="/blog.html">Back to all articles${ARROW}</a></div>`;
@@ -374,10 +380,10 @@ function renderProject(project) {
   const body =
     `<p class="project-detail__meta">${esc(project.category || '')} · ${esc(project.status || '')}</p>` +
     `<h1 class="project-detail__title">${esc(title)}</h1>` +
-    (project.summary ? `<p class="project-detail__summary">${esc(project.summary)}</p>` : '') +
+    (project.summary ? `<p class="project-detail__summary">${esc(replaceLegacyEmail(project.summary))}</p>` : '') +
     `<div class="project-detail__actions">${actions}</div>` +
     cover +
-    `<div class="project-detail__body">${renderMarkdown(project.description)}</div>` +
+    `<div class="project-detail__body">${renderMarkdown(replaceLegacyEmail(project.description))}</div>` +
     (tech.length ? `<div class="project-detail__tech">${tech.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '') +
     CTA +
     `<div class="project-detail__back"><a class="text-link" href="/projects.html">Back to all projects${ARROW}</a></div>`;
