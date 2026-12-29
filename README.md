@@ -102,7 +102,18 @@ The current details are:
 | Phone (display) | `0705023432` |
 | Phone (international) | `+254705023432` |
 | WhatsApp | `https://wa.me/254705023432` |
-| Email | `thomashondochacha@gmail.com` |
+| Email (primary / general inquiries) | `info@thomashondochacha.co.ke` |
+
+Departmental email routing (all on `thomashondochacha.co.ke`):
+
+| Address | Purpose |
+| --- | --- |
+| `info@thomashondochacha.co.ke` | General inquiries (primary) |
+| `thomas@thomashondochacha.co.ke` | Direct communication |
+| `hello@thomashondochacha.co.ke` | General greetings |
+| `projects@thomashondochacha.co.ke` | Project inquiries |
+| `billing@thomashondochacha.co.ke` | Billing and invoices |
+| `support@thomashondochacha.co.ke` | Technical assistance |
 
 To change any of these, update **all** of the following:
 
@@ -111,7 +122,7 @@ To change any of these, update **all** of the following:
    - `js/contact.js` → `PHONE_INTERNATIONAL` and `EMAIL_ADDRESS`
 2. **HTML links and visible text**
    - `index.html`, `about.html`, `projects.html`, `services.html`, `contact.html`
-   - Search for `0705023432`, `+254705023432`, `254705023432` and `thomashondochacha@gmail.com`.
+   - Search for `0705023432`, `+254705023432`, `254705023432` and `info@thomashondochacha.co.ke`.
 3. **Homepage structured data**
    - The `application/ld+json` block in `index.html` contains `email` and `telephone`.
 4. **Translation strings**
@@ -120,7 +131,7 @@ To change any of these, update **all** of the following:
 Quick way to find every occurrence in PowerShell:
 
 ```powershell
-Select-String -Path *.html,js\*.js -Pattern "0705023432|254705023432|thomashondochacha@gmail.com"
+Select-String -Path *.html,js\*.js -Pattern "0705023432|254705023432|info@thomashondochacha.co.ke"
 ```
 
 After editing, reload the page and test the phone link, WhatsApp link and email link.

@@ -21,7 +21,7 @@ const SUPABASE_URL = 'https://pumbpmgclnxisfkdaanm.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_dbDtzuRs1Ll8QZDYskQKSg_8LfoeDhD';
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const CRON_SECRET = process.env.CRON_SECRET || '';
-const ADMIN_EMAIL = 'thomashondochacha@gmail.com';
+const ADMIN_EMAIL = 'info@thomashondochacha.co.ke';
 
 const ALLOWED_ORIGINS = new Set([
   'https://www.thomashondochacha.co.ke',
@@ -32,7 +32,7 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const NOMINATIM_ENDPOINT = 'https://nominatim.openstreetmap.org/search';
-const NOMINATIM_UA = 'THC-LeadRadar/1.0 (+https://www.thomashondochacha.co.ke; thomashondochacha@gmail.com)';
+const NOMINATIM_UA = 'THC-LeadRadar/1.0 (+https://www.thomashondochacha.co.ke; info@thomashondochacha.co.ke)';
 
 const SEARCHES = [
   { label: 'Mombasa', query: 'hotel Mombasa Kenya' },

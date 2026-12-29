@@ -31,7 +31,7 @@
       paymentTitle: 'M-Pesa accepted',
       paymentText: 'Buy Goods 8729928 · KCB Bank Business No. 522522 / Account 1321947844 · Send Money 0705023432',
       call: 'Call 0705023432',
-      email: 'thomashondochacha@gmail.com',
+      email: 'info@thomashondochacha.co.ke',
       whatsapp: 'WhatsApp 0705023432',
       location: 'Migori, Kenya · East Africa Time',
       promise: 'One engineer. One accountable owner. No hand-offs.',
@@ -66,7 +66,7 @@
       paymentTitle: 'Malipo ya M-Pesa yanakubalika',
       paymentText: 'Lipa Bidhaa 8729928 · KCB Bank Biashara Na. 522522 / Akaunti 1321947844 · Tuma Pesa 0705023432',
       call: 'Piga 0705023432',
-      email: 'thomashondochacha@gmail.com',
+      email: 'info@thomashondochacha.co.ke',
       whatsapp: 'WhatsApp 0705023432',
       location: 'Migori, Kenya · Saa za Afrika Mashariki',
       promise: 'Mhandisi mmoja. Mwenye jukumu mmoja. Hakuna kukabidhiana kwa watu wengine.',
@@ -135,7 +135,7 @@
             '<h2 class="footer__heading">' + c.contact + '</h2>' +
             '<div class="footer__contact">' +
               '<a class="footer__contact-link" href="tel:+254705023432">' + c.call + '</a>' +
-              '<a class="footer__contact-link" href="mailto:thomashondochacha@gmail.com">' + c.email + '</a>' +
+              '<a class="footer__contact-link" href="mailto:info@thomashondochacha.co.ke">' + c.email + '</a>' +
               '<a class="footer__contact-link" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + c.whatsapp + '</a>' +
               '<span class="footer__contact-link footer__contact-link--static">' + c.location + '</span>' +
             '</div>' +

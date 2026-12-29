@@ -8,7 +8,37 @@
   "use strict";
 
   var PHONE_INTERNATIONAL = "254705023432";
-  var EMAIL_ADDRESS = "thomashondochacha@gmail.com";
+  var DEPARTMENT_EMAILS = {
+    info: "info@thomashondochacha.co.ke",
+    thomas: "thomas@thomashondochacha.co.ke",
+    hello: "hello@thomashondochacha.co.ke",
+    projects: "projects@thomashondochacha.co.ke",
+    billing: "billing@thomashondochacha.co.ke",
+    support: "support@thomashondochacha.co.ke"
+  };
+  var EMAIL_ADDRESS = DEPARTMENT_EMAILS.info;
+
+  function departmentEmailFor(values) {
+    var description = (values.description || "").toLowerCase();
+    var type = (values.projectType || "").toLowerCase();
+
+    if (/invoice|billing|payment|balance|receipt/.test(description) || /billing/.test(type)) {
+      return DEPARTMENT_EMAILS.billing;
+    }
+    if (/bug|broken|error|technical|support|maintenance|fix|hosting|domain/.test(description) || /support/.test(type)) {
+      return DEPARTMENT_EMAILS.support;
+    }
+    if (/^(hello|hi|greetings|good morning|good afternoon|good evening)\b/.test(description.trim())) {
+      return DEPARTMENT_EMAILS.hello;
+    }
+    if (/direct(ly)? to thomas|speak with thomas|private|personal/.test(description)) {
+      return DEPARTMENT_EMAILS.thomas;
+    }
+    if (type && type !== "other") {
+      return DEPARTMENT_EMAILS.projects;
+    }
+    return DEPARTMENT_EMAILS.info;
+  }
   var state = {
     initialised: false,
     form: null,
@@ -299,9 +329,20 @@
     }
 
     if (saved) {
+      var routedEmail = departmentEmailFor(values);
       clearForm();
       clearAllErrors();
       setResponse(t("contactPage.formSavedConfirmation"), true);
+      if (values.contactMethod === "email") {
+        var response = document.getElementById("form-response");
+        if (response) {
+          response.appendChild(document.createTextNode(" "));
+          var mailLink = document.createElement("a");
+          mailLink.href = "mailto:" + routedEmail;
+          mailLink.textContent = routedEmail;
+          response.appendChild(mailLink);
+        }
+      }
       if (typeof window.thcTrack === "function") {
         window.thcTrack("enquiry_submit", { placement: "contact-form" });
       }
@@ -392,6 +433,8 @@
   }
 
   window.ContactForm = {
-    init: init
+    init: init,
+    departmentEmailFor: departmentEmailFor,
+    emails: DEPARTMENT_EMAILS
   };
 })();

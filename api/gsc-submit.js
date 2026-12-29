@@ -18,7 +18,7 @@ const crypto = require('crypto');
 
 const SUPABASE_URL = 'https://pumbpmgclnxisfkdaanm.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_dbDtzuRs1Ll8QZDYskQKSg_8LfoeDhD';
-const ADMIN_EMAIL = 'thomashondochacha@gmail.com';
+const ADMIN_EMAIL = 'info@thomashondochacha.co.ke';
 
 const ALLOWED_ORIGINS = new Set([
   'https://www.thomashondochacha.co.ke',

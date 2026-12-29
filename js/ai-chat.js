@@ -18,7 +18,7 @@
       title: "AI assistant",
       status: "Online · replies instantly",
       greeting:
-        "Hi, I'm Thomas's AI assistant. Ask me about services, projects, pricing or how to get in touch. I can reply in English or Kiswahili.",
+        "Hi, I'm the AI assistant for Thomas Hondo Chacha, Software Engineer. Ask about services, projects, pricing or how to reach the right department (primary: info@thomashondochacha.co.ke). I can reply in English or Kiswahili.",
       inputLabel: "Your question",
       placeholder: "Ask about services, projects or pricing…",
       send: "Send message",
@@ -59,7 +59,7 @@
       title: "Msaidizi wa AI",
       status: "Yupo mtandaoni · hujibu papo hapo",
       greeting:
-        "Habari! Mimi ni msaidizi wa AI wa Thomas. Niulize kuhusu huduma, miradi, bei au jinsi ya kuwasiliana. Naweza kujibu kwa Kiingereza au Kiswahili.",
+        "Habari! Mimi ni msaidizi wa AI wa Thomas Hondo Chacha, Mhandisi wa Programu. Niulize kuhusu huduma, miradi, bei au jinsi ya kuwasiliana na idara sahihi (barua pepe kuu: info@thomashondochacha.co.ke). Naweza kujibu kwa Kiingereza au Kiswahili.",
       inputLabel: "Swali lako",
       placeholder: "Uliza kuhusu huduma, miradi au bei…",
       send: "Tuma ujumbe",

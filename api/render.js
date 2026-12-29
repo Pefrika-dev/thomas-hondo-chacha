@@ -179,7 +179,7 @@ const COMMON_GRAPH = {
       image: `${SITE}/assets/images/og-cover.png`,
       jobTitle: 'Software Engineer',
       description: 'Software engineer in Kenya focused on modern websites, business landing pages, web applications, redesigns, API integrations and technical support.',
-      email: 'mailto:thomashondochacha@gmail.com',
+      email: 'mailto:info@thomashondochacha.co.ke',
       telephone: '+254705023432',
       address: {
         '@type': 'PostalAddress',
@@ -215,7 +215,7 @@ const COMMON_GRAPH = {
       url: `${SITE}/services.html`,
       description: 'Software engineering and website development services for businesses in Migori and across Kenya. Websites start from KSh 25,000.',
       provider: { '@id': `${SITE}/#person` },
-      email: 'mailto:thomashondochacha@gmail.com',
+      email: 'mailto:info@thomashondochacha.co.ke',
       telephone: '+254705023432',
       address: {
         '@type': 'PostalAddress',
