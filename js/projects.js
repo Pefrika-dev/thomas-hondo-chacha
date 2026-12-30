@@ -33,7 +33,7 @@
       service: "website-design",
       links: {
         demo: "https://suna-motor-bazaar.vercel.app/",
-        source: "https://github.com/Pefrika-dev/suna-motor-bazaar-landing-page",
+        source: "https://github.com/thomashondochacha/suna-motor-bazaar-landing-page",
         internal: null
       }
     },

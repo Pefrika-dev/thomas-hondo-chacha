@@ -200,7 +200,7 @@ const COMMON_GRAPH = {
         { '@type': 'City', name: 'Migori' },
         { '@type': 'Country', name: 'Kenya' },
       ],
-      sameAs: ['https://github.com/Pefrika-dev'],
+      sameAs: ['https://github.com/thomashondochacha'],
     },
     {
       '@type': 'WebSite',
@@ -234,7 +234,7 @@ const COMMON_GRAPH = {
       priceRange: 'KSh 25,000+',
       currenciesAccepted: 'KES',
       paymentAccepted: 'M-Pesa, bank transfer, cash',
-      sameAs: ['https://github.com/Pefrika-dev'],
+      sameAs: ['https://github.com/thomashondochacha'],
     },
   ],
 };

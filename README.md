@@ -4,8 +4,10 @@ A complete, bilingual personal website for **Thomas Hondo Chacha**, a software e
 
 The site is built with **HTML5, CSS3 and vanilla JavaScript**. It has no build step, no framework and no backend.
 
-**Live site:** [https://thomas-hondo-chacha.vercel.app/](https://thomas-hondo-chacha.vercel.app/)\
-**Source repository:** [https://github.com/Pefrika-dev/thomas-hondo-chacha](https://github.com/Pefrika-dev/thomas-hondo-chacha)
+**Author:** Thomas Hondo Chacha — Software Engineer\
+**Website:** [https://thomashondochacha.co.ke](https://thomashondochacha.co.ke)\
+**Email:** [info@thomashondochacha.co.ke](mailto:info@thomashondochacha.co.ke)\
+**Source repository:** [https://github.com/thomashondochacha/thomas-hondo-chacha](https://github.com/thomashondochacha/thomas-hondo-chacha)
 
 ---
 
@@ -382,19 +384,18 @@ No backend is included in this project.
 
 ### Production domain
 
-The site is live at **https://thomas-hondo-chacha.vercel.app/**. Canonical links, `og:url`, the Open Graph and Twitter images, `sitemap.xml` and `robots.txt` all use this hostname.
+The site is live at **https://www.thomashondochacha.co.ke/** (`https://thomashondochacha.co.ke` redirects to `www`). Canonical links, `og:url`, the Open Graph and Twitter images, `sitemap.xml` and `robots.txt` all use this hostname.
 
-If you attach a custom domain in Vercel, replace the hostname in:
+If the hostname ever changes, replace it in:
 
-- canonical links and `og:url` in all six HTML pages;
+- canonical links and `og:url` in the HTML pages;
 - `og:image` and `twitter:image` URLs;
-- `sitemap.xml`;
-- `robots.txt`.
+- `api/sitemap.js` and `robots.txt`.
 
-Find them with:
+Find old references with:
 
 ```powershell
-Select-String -Path *.html,sitemap.xml,robots.txt -Pattern "https://thomas-hondo-chacha.vercel.app"
+Select-String -Path *.html,robots.txt -Pattern "https://www.thomashondochacha.co.ke"
 ```
 
 Absolute URLs are required for social previews and sitemaps. If the site moves into a subfolder, update those paths as well.
@@ -424,9 +425,9 @@ Absolute URLs are required for social previews and sitemaps. If the site moves i
 
 ### Live deployment
 
-- **GitHub:** [Pefrika-dev/thomas-hondo-chacha](https://github.com/Pefrika-dev/thomas-hondo-chacha)
-- **Vercel project:** [pefrika/thomas-hondo-chacha](https://vercel.com/pefrika/thomas-hondo-chacha)
-- **Production URL:** [https://thomas-hondo-chacha.vercel.app/](https://thomas-hondo-chacha.vercel.app/)
+- **GitHub:** [thomashondochacha/thomas-hondo-chacha](https://github.com/thomashondochacha/thomas-hondo-chacha)
+- **Deployment:** Vercel (connected to this repository; the existing project/team is retained so the live deployment is not interrupted)
+- **Production URL:** [https://www.thomashondochacha.co.ke/](https://www.thomashondochacha.co.ke/)
 
 The Vercel project is connected to the GitHub repository. Pushing to the `main` branch creates a new production deployment automatically. There is no build step: Vercel serves the repository files as a static site, and `vercel.json` adds basic security headers.
 

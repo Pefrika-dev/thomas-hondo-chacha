@@ -362,7 +362,7 @@
             "Visible credit and a contact path to Thomas for similar work"
           ],
           limitations: "This is an independent website concept by Thomas Hondo Chacha, not an official launch announcement. Photographs show model examples, not specific vehicles for sale. No stock or prices are invented; confirm current details directly with Suna Motor Bazaar.",
-          availability: "Live concept: https://suna-motor-bazaar.vercel.app/ · Source: https://github.com/Pefrika-dev/suna-motor-bazaar-landing-page · Work with Thomas: https://www.thomashondochacha.co.ke/contact.html"
+          availability: "Live concept: https://suna-motor-bazaar.vercel.app/ · Source: https://github.com/thomashondochacha/suna-motor-bazaar-landing-page · Work with Thomas: https://www.thomashondochacha.co.ke/contact.html"
         },
         pefrika: {
           category: "Business website",
@@ -1135,7 +1135,7 @@
             "Sifa inayoonekana na njia ya kuwasiliana na Thomas kwa kazi kama hii"
           ],
           limitations: "Huu ni dhana huru ya tovuti ya Thomas Hondo Chacha, si tangazo rasmi la uzinduzi. Picha zinaonyesha mfano wa aina ya gari, si magari maalum yanayouzwa. Hakuna magari au bei za uongo; thibitisha maelezo ya sasa moja kwa moja na Suna Motor Bazaar.",
-          availability: "Tovuti: https://suna-motor-bazaar.vercel.app/ · Msimbo: https://github.com/Pefrika-dev/suna-motor-bazaar-landing-page · Fanya kazi na Thomas: https://www.thomashondochacha.co.ke/contact.html"
+          availability: "Tovuti: https://suna-motor-bazaar.vercel.app/ · Msimbo: https://github.com/thomashondochacha/suna-motor-bazaar-landing-page · Fanya kazi na Thomas: https://www.thomashondochacha.co.ke/contact.html"
         },
         pefrika: {
           category: "Tovuti ya biashara",

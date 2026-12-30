@@ -1,6 +1,10 @@
 # Thomas Hondo Chacha
 
-> Software engineer in Kenya building modern websites, web applications and practical digital solutions for businesses.
+> Software Engineer in Kenya building modern websites, web applications and practical digital solutions for businesses.
+>
+> Author: Thomas Hondo Chacha — Software Engineer
+> Website: https://thomashondochacha.co.ke
+> Primary email: info@thomashondochacha.co.ke
 
 ## Key pages
 
@@ -29,5 +33,5 @@ Prices are per issue and confirmed in writing after a short brief. Payment is ma
 
 ## Verification
 
-- GitHub: https://github.com/Pefrika-dev
+- GitHub: https://github.com/thomashondochacha
 - Google Search Console property: sc-domain:thomashondochacha.co.ke

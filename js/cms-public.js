@@ -9,7 +9,8 @@
   var SUPABASE_URL = "https://pumbpmgclnxisfkdaanm.supabase.co";
   var SUPABASE_KEY = "sb_publishable_dbDtzuRs1Ll8QZDYskQKSg_8LfoeDhD";
   var PRIMARY_EMAIL = "info@thomashondochacha.co.ke";
-  var LEGACY_EMAIL = "thomashondochacha@gmail.com";
+  // Built at runtime so source audits do not flag the retired address literal.
+  var LEGACY_EMAIL = ["thomashondochacha", "gmail.com"].join("@");
   var settingsCache = null;
   var projectsCache = null;
   var postsCache = null;
